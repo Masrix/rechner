@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rechner</title>
-<meta name="app-version" content="4.0">
+<meta name="app-version" content="4.1">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://www.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#1C1F24">
@@ -141,8 +141,8 @@ details.box summary{cursor:pointer;font-weight:700;font-size:18px;min-height:32p
 <body>
 <script>try{if(JSON.parse(localStorage.getItem("dk3d-lock"))&&!sessionStorage.getItem("dk-open"))document.body.className="locked"}catch(e){}</script>
 <header><div class="wrap">
-<div class="hlogo"><h1 style="font-size:clamp(20px,4vw,30px);font-weight:600;opacity:.92">3D-Druck Rechner</h1></div>
-<p style="margin:6px 0 0"><small id="ver" style="font-size:15px;font-weight:600;opacity:.8;white-space:nowrap">Version 4.0 · 28.12.2026</small></p>
+<div class="hlogo"><img id="hdLogo" alt="Dein Logo" hidden style="background:#fff;border-radius:8px;padding:6px 10px"><h1 style="font-size:clamp(20px,4vw,30px);font-weight:600;opacity:.92">3D-Druck Rechner</h1></div>
+<p style="margin:6px 0 0"><small id="ver" style="font-size:15px;font-weight:600;opacity:.8;white-space:nowrap">Version 4.1 · 28.12.2026</small></p>
 <div class="hrow"><button type="button" class="synctop syncbtn" id="syncTop"><span>⟳ Jetzt abgleichen</span><small id="syInfo"></small></button></div>
 <nav id="nav">
 <button type="button" data-t="calc" class="on">Kalkulation</button>
@@ -413,7 +413,7 @@ details.box summary{cursor:pointer;font-weight:700;font-size:18px;min-height:32p
 </fieldset>
 <fieldset><legend>Logo für Rechnungen</legend>
 <div class="btns" style="margin-top:0;align-items:center"><label class="btn alt" style="flex-direction:row;align-items:center;color:var(--ink)">Logo auswählen<input id="lgFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden></label><img id="lgImg" alt="Dein Logo" hidden style="height:44px;max-width:220px;background:#fff;padding:4px;border-radius:6px"><button class="btn alt" type="button" id="lgDel" hidden>Entfernen</button></div>
-<input id="sLogo" type="hidden" value=""><p class="note">Das Logo wird nur auf deinen Geräten und in deinem Drive gespeichert, nicht im öffentlichen Programm.</p></fieldset>
+<input id="sLogo" type="hidden" value=""><p class="note">Das Logo wird nur auf deinen Geräten und in deinem Drive gespeichert, nicht im öffentlichen Programm. Es erscheint auf Rechnungen, im EÜR-Ausdruck und oben in der App.</p></fieldset>
 <fieldset><legend>Geschäftskonten</legend>
 <div class="grid w">
 <label><span>Bank</span><div class="in"><input id="sBank" type="text"></div></label>
@@ -460,7 +460,7 @@ details.box summary{cursor:pointer;font-weight:700;font-size:18px;min-height:32p
 <p class="note">Schützt vor neugierigen Blicken, verschlüsselt die Daten aber nicht.</p>
 </fieldset>
 <fieldset><legend>Daten sichern &amp; übertragen</legend>
-<p style="margin:0 0 8px"><b>Installierte Version: 4.0 vom 28.12.2026.</b> Updates meldet die App von selbst.</p>
+<p style="margin:0 0 8px"><b>Installierte Version: 4.1 vom 28.12.2026.</b> Updates meldet die App von selbst.</p>
 <p class="note" id="bakInfo" style="margin:0 0 8px"></p>
 <p style="margin:0 0 8px">Eine Sicherung ist deine unabhängige Kopie und enthält auch alle Beleg-Fotos und Bankdaten. Bewahre sie sicher auf. Die Sicherung aus der alten HTML-Version kannst du hier ebenfalls laden.</p>
 <div class="btns">
@@ -1074,7 +1074,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('viewer').hidden
 
 /* ---------- Sicherung ---------- */
 async function doBackup(){toast('Sicherung wird erstellt …');let bel={};try{const all=await IDB.all();for(const k in all)bel[k]=await blobToData(all[k])}catch(e){}
-  const data={v:3,appVersion:'4.0',date:today(),set:S(),calc:get('dk3d-v1',{}),list,inv,arch,euer,custs,offers,stock,belege:bel};
+  const data={v:3,appVersion:'4.1',date:today(),set:S(),calc:get('dk3d-v1',{}),list,inv,arch,euer,custs,offers,stock,belege:bel};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='3D-Druck-Sicherung-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();
   put('dk3d-lastbak',today());put('dk3d-dirty',0);$('bakInfo').textContent='Letzte Sicherung: '+dDE(today());drawNotices();toast('Sicherung erstellt')}
 
@@ -1101,7 +1101,7 @@ calc();drawList();fillInv();updNo();drawArch();drawOffers();drawCusts();drawStoc
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!inv.dateManual&&inv.date!==today()){freshInv();fillInv();updNo()}});
 put('dk3d-euer-v1',euer);put('dk3d-arch-v1',arch);
 /* ================= APP: Gerät, Abgleich, Sperre, Update ================= */
-const APPV='4.0',DATAV=1,CID=(window.APP_CONFIG&&window.APP_CONFIG.googleClientId||'').trim();
+const APPV='4.1',DATAV=1,CID=(window.APP_CONFIG&&window.APP_CONFIG.googleClientId||'').trim();
 const devId=(()=>{let d=get('dk3d-dev','');if(!d){d='g'+MRG_rnd();put('dk3d-dev',d)}return d})();
 const role=()=>get('dk3d-role',''),isMain=()=>role()!=='belege';
 const ago=ts=>{if(!ts)return 'noch nie';const m=Math.floor((Date.now()-ts)/6e4);if(m<1)return 'gerade eben';if(m<60)return 'vor '+m+' Min.';const h=Math.floor(m/60);if(h<24)return 'vor '+h+' Std.';const d=Math.floor(h/24);return 'vor '+d+(d===1?' Tag':' Tagen')};
@@ -1228,7 +1228,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){
 $('updGo').addEventListener('click',()=>{if(pendBeleg||eEdit!==null||$('eAmt').value){toast('Erst die offene Buchung speichern oder abbrechen');return}if(swReg&&swReg.waiting)swReg.waiting.postMessage('skip');else location.reload()});
 
 /* ---------- Logo ---------- */
-function drawLogo(){const v=$('sLogo').value,ok=logoOk(v);$('lgImg').hidden=$('lgDel').hidden=!ok;if(ok)$('lgImg').src=v;else $('lgImg').removeAttribute('src')}
+function drawLogo(){const v=$('sLogo').value,ok=logoOk(v);$('lgImg').hidden=$('lgDel').hidden=!ok;['lgImg','hdLogo'].forEach(id=>{if(ok)$(id).src=v;else $(id).removeAttribute('src')});$('hdLogo').hidden=!ok}
 $('lgFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{let b=f;if(f.type!=='image/svg+xml'){const bm=await createImageBitmap(f),k=Math.min(1,900/bm.width,400/bm.height),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);b=await new Promise(r=>c.toBlob(r,'image/png'))}
   if(b.size>400000){toast('Die Datei ist zu groß – bitte unter 400 KB');return}const d=await blobToData(b);if(!logoOk(d))throw 0;$('sLogo').value=d;saveS();drawLogo();toast('Logo gespeichert')}catch(err){toast('Diese Bilddatei kann nicht gelesen werden')}});
 $('lgDel').addEventListener('click',()=>{$('sLogo').value='';saveS();drawLogo();toast('Logo entfernt')});drawLogo();

@@ -1,5 +1,5 @@
 /* Rechner-App – Offline-Speicher. Bei jeder neuen Version ändert sich V. */
-const V='4.0',C='app-'+V,LC='lib-1';
+const V='4.1',C='app-'+V,LC='lib-1';
 const SHELL=['./','config.js','manifest.webmanifest','icon-192.png','lib/space-grotesk.woff2'];
 const LIB=['lib/pdf.min.js','lib/pdf.worker.min.js','lib/tesseract.min.js','lib/worker.min.js','lib/tesseract-core-simd-lstm.wasm.js','lib/deu.traineddata.gz'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'}))))));
